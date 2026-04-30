@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCF Portfolio — Saniya Rahman</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f1eb;
+    --accent: #1a3a2a;
+    --gold: #b8933a;
+    --gold-light: #e8d5a0;
+    --rule: #c8bfb0;
+    --muted: #7a7268;
+    --card-bg: #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .header-left {}
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .header-meta p {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .header-meta strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro {
+    padding: 50px 60px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .intro-text {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 480px;
+  }
+
+  .intro-text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .skill-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    background: transparent;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  .skill-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(184, 147, 58, 0.04);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    padding: 28px 60px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .section-label span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── CARDS ── */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .card {
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 48px 52px;
+    background: var(--card-bg);
+    transition: background 0.3s ease;
+    animation: fadeUp 0.7s ease both;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:nth-child(2n) { border-right: none; }
+  .card:nth-last-child(-n+2) { border-bottom: none; }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s ease;
+  }
+
+  .card:hover { background: #fff; }
+  .card:hover::before { height: 100%; }
+
+  .card:nth-child(1) { animation-delay: 0.2s; }
+  .card:nth-child(2) { animation-delay: 0.3s; }
+  .card:nth-child(3) { animation-delay: 0.4s; }
+  .card:nth-child(4) { animation-delay: 0.5s; }
+
+  .card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--accent);
+    color: #c5d9cd;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .card .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .card p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 32px;
+  }
+
+  /* ── METRICS ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 28px;
+  }
+
+  .metric {
+    background: var(--card-bg);
+    padding: 14px 16px;
+    transition: background 0.2s;
+  }
+
+  .card:hover .metric { background: #fff; }
+
+  .metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── METHODOLOGY LIST ── */
+  .method-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .method-list li {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    letter-spacing: 0.03em;
+  }
+
+  .method-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── ABOUT SECTION ── */
+  .about {
+    padding: 72px 60px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 80px;
+    align-items: start;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+
+  .about-left {
+    position: sticky;
+    top: 40px;
+  }
+
+  .about-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .about-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .about-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .about-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .about-monogram {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-top: 16px;
+    user-select: none;
+  }
+
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-body p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.85;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about-body p:first-child {
+    padding-top: 0;
+  }
+
+  .about-body p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .about-body strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .about-body .highlight {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .view-portfolio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--accent);
+    padding: 14px 28px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1px solid var(--accent);
+  }
+
+  .view-portfolio-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--paper);
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 900px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 48px 32px;
+    }
+    .about-left { position: static; }
+    .about-monogram { font-size: 60px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header, .intro { padding: 48px 32px; }
+    header { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    .intro { grid-template-columns: 1fr; gap: 32px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { border-right: none; border-bottom: 1px solid var(--rule); }
+    .card:last-child { border-bottom: none; }
+    .section-label, footer { padding: 24px 32px; }
+  }
+
+  @media (max-width: 540px) {
+    .metrics { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="eyebrow">Financial Analysis Portfolio</div>
+    <h1>Discounted<br>Cash Flow<br><em>Studies</em></h1>
+  </div>
+  <div class="header-meta">
+    <p>Saniya Rahman</p>
+    <p>Finance, B.S.</p>
+    <p>University of Washington</p>
+    <p>Michael G. Foster School of Business</p>
+    <p style="margin-top:12px; color: var(--gold);">Class of 2026</p>
+  </div>
+</header>
+
+<section class="intro">
+  <p class="intro-text">
+    A collection of four DCF analyses spanning real estate investment, 
+    public equity valuation, and corporate finance. 
+    Each model was built from primary sources, including property-level rent rolls, SEC filings, 
+    and market data, with a focus on transparent assumptions and rigorous sensitivity testing.
+  </p>
+  <div class="skills-grid">
+    <div class="skill-chip">WACC / CAPM</div>
+    <div class="skill-chip">Terminal Value</div>
+    <div class="skill-chip">Cap Rate Analysis</div>
+    <div class="skill-chip">Sensitivity Tables</div>
+    <div class="skill-chip">Beta Unlevering</div>
+    <div class="skill-chip">IRR Modeling</div>
+    <div class="skill-chip">Gordon Growth</div>
+    <div class="skill-chip">FCF Projection</div>
+  </div>
+</section>
+
+<div class="section-label">
+  <span>Get to Know Me</span>
+</div>
+
+<section class="about">
+  <div class="about-left">
+    <div class="about-label">About</div>
+    <div class="about-headline">Beyond<br>the <em>Model</em></div>
+    <div class="about-monogram">SR</div>
+  </div>
+  <div class="about-body">
+    <p>
+      I'm Saniya — a Finance student at UW Foster graduating in June 2026, 
+      with a background that's equal parts spreadsheets and entrepreneurship.
+    </p>
+    <p>
+      I founded Lucid Skin Inc. at 16, grew an organic Instagram following to 6,500+, 
+      and ran the full operation (product, marketing, and P&L) for two years. That experience 
+      is what made finance click for me. I wasn't just learning concepts; I was connecting them 
+      to decisions I'd already made with real money on the line.
+    </p>
+    <p>
+      My primary interest is in investments. Understanding how capital flows, how 
+      assets are priced, and what the market is getting right or wrong. I'm drawn to the analytical 
+      rigor of the work: building models from first principles, stress-testing assumptions, and 
+      forming a view you can defend.
+    </p>
+    <p>
+      I pick things up fast. Whether it's a new asset class, a new tool, or a new process, 
+      I'm the kind of person who gets comfortable quickly and starts adding value sooner than expected. 
+      The models below are a few examples of my work, spanning real estate, public equity, and corporate finance,
+      all built in the same semester. That's the pace I work at.
+    </p>
+    <a href="#case-studies" class="view-portfolio-btn">View Portfolio ↓</a>
+  </div>
+</section>
+
+<div id="case-studies" class="section-label">
+  <span>Case Studies — 01 through 04</span>
+</div>
+
+<div class="cards">
+
+  <!-- CARD 1: Huntington Flats -->
+  <div class="card">
+    <div class="card-number">No. 01</div>
+    <div class="card-tag">Real Estate · Buy & Hold</div>
+    <h2>Huntington Flats</h2>
+    <div class="subtitle">11-Year Residential Rental DCF · Asset-Level IRR</div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">3.82%</div>
+        <div class="metric-label">Asset IRR</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">$650K</div>
+        <div class="metric-label">Purchase Price</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">6.75%</div>
+        <div class="metric-label">Exit Cap Rate</div>
+      </div>
+    </div>
+    <p>
+      Modeled a four-unit residential acquisition with $75K in planned renovations. 
+      Projected 11 years of operating cash flows accounting for unit-level rent rolls, 
+      vacancy allowances, tiered rent growth, and expense escalation. Exit value derived 
+      via going-out cap rate on Year 11 NOI.
+    </p>
+    <ul class="method-list">
+      <li>Unit-level rent roll with staggered growth (30% Y2, tapering to 5%)</li>
+      <li>Vacancy modeled at 10% Year 1 / 8.33% thereafter</li>
+      <li>Operating expenses: property tax, insurance, water, gardening, maintenance, PM</li>
+      <li>Bottom-line cash flows from $738K all-in cost basis</li>
+    </ul>
+  </div>
+
+  <!-- CARD 2: Homework 2 — Real Estate Feasibility -->
+  <div class="card">
+    <div class="card-number">No. 02</div>
+    <div class="card-tag">Real Estate · Development Feasibility</div>
+    <h2>Office Development<br>Feasibility</h2>
+    <div class="subtitle">Land Residual Value · Gordon Growth · Cap Rate Sensitivity</div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">9%</div>
+        <div class="metric-label">Base Cap Rate</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">$10M</div>
+        <div class="metric-label">Land Value</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">−$2M</div>
+        <div class="metric-label">Feasibility Gap</div>
+      </div>
+    </div>
+    <p>
+      Analyzed a 300,000 SF office development at $20/SF rent using the Gordon Growth 
+      Model to derive property value and land residual. Tested two growth scenarios — 
+      4% and 1% — to isolate land value sensitivity. Identified a $2M feasibility gap 
+      relative to total project cost, with required rent of $21/SF to break even.
+    </p>
+    <ul class="method-list">
+      <li>Gordon Growth: Value = NOI / (r − g); base g = 3%, r = 12%</li>
+      <li>Land residual = property value − building cost ($30M)</li>
+      <li>Growth at 4%: land +50% to $15M; at 1%: land −73% to $2.7M</li>
+      <li>Required cap rate and rent per SF back-solved for feasibility</li>
+    </ul>
+  </div>
+
+  <!-- CARD 3: Vita Coco -->
+  <div class="card">
+    <div class="card-number">No. 03</div>
+    <div class="card-tag">Equity Valuation · Public Company</div>
+    <h2>Vita Coco Company<br><em style="font-size:22px">(COCO)</em></h2>
+    <div class="subtitle">5-Exhibit DCF · CAPM · Hamada Unlevering · Sensitivity Grid</div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">$12.75</div>
+        <div class="metric-label">Implied Price</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">7.17%</div>
+        <div class="metric-label">WACC / Ke</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">$531M</div>
+        <div class="metric-label">Enterprise Value</div>
+      </div>
+    </div>
+    <p>
+      Built a full equity valuation using FY2025 10-K actuals and a 6-year UFCF projection. 
+      Derived WACC via CAPM using Hamada-unlevered betas from Celsius and Monster Beverage 
+      as comparables. With COCO carrying zero debt, WACC equals cost of equity. DCF implied 
+      a 77% discount to the $55.18 market price, stress-tested across a 5×7 sensitivity grid.
+    </p>
+    <ul class="method-list">
+      <li>Beta unlevered from CELH (0.745) and MNST (0.476); re-levered at zero D/E</li>
+      <li>ERP: Damodaran 10-yr implied average (4.97%); Rf: 10-yr Treasury Mar 2026</li>
+      <li>Capex normalized at 0.4% of revenue; FY2025 elevated by NYC office buildout</li>
+      <li>Sensitivity: WACC 3.5%–6.5% × terminal growth 2%–4%</li>
+    </ul>
+  </div>
+
+  <!-- CARD 4: Case 4 — Franchise Corporate -->
+  <div class="card">
+    <div class="card-number">No. 04</div>
+    <div class="card-tag">Corporate Finance · Capital Structure</div>
+    <h2>Franchise Business<br>Valuation</h2>
+    <div class="subtitle">10-Year FCF · WACC from CAPM · Bankruptcy Cost Modeling</div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">$201.6M</div>
+        <div class="metric-label">NPV</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">10.65%</div>
+        <div class="metric-label">Discount Rate</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">3%</div>
+        <div class="metric-label">Terminal Growth</div>
+      </div>
+    </div>
+    <p>
+      Projected 10 years of free cash flows for a dual-revenue business — owned store 
+      operations and franchise royalties — with 8% annual revenue growth. WACC built 
+      from asset beta (1.2), market risk premium (5.5%), and target D/V of 10%. 
+      Model incorporated direct bankruptcy cost (20%) and dynamic effects on supplier 
+      and franchise demand.
+    </p>
+    <ul class="method-list">
+      <li>Revenue: owned stores + franchise stream, 8% CAGR; 35% marginal tax rate</li>
+      <li>Asset beta 1.2 → equity beta 1.333 at 10% leverage (Hamada)</li>
+      <li>Expected equity return 11.53%; blended WACC 10.65%</li>
+      <li>Terminal value $273.8M; PV of TV $110.1M (55% of NPV)</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>Saniya Rahman · Foster School of Business · University of Washington · 2026</p>
+  <div class="footer-mark">SR</div>
+</footer>
+
+</body>
+</html>
